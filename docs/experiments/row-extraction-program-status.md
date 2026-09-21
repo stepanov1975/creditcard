@@ -19,15 +19,24 @@ derived financial value is recorded here.
 recognition authorizes the [fresh evaluation](merchant-ownership-fresh-evaluation.md).
 Compare the frozen integrated parser with the pre-boundary-fix parser on six
 further digital-only training documents, excluding prior merchant selections.
-The definition was committed before input access. Preparation is complete:
-**42 AI field readings** on two selected pages, **four suggested empty pages**,
-and **12 independent parser outputs**. Source-only worksheet/ZIP and all hashes
-verify; all 3,827 repository tests, Ruff and mypy pass. Next dependency:
-`merchant-ownership-fresh-human-field-v1-answers.json` from the user, confirming
-or correcting fields and all six censuses. Then score saved outputs and obtain
-output ownership review under the same objective. Accuracy is **NOT MEASURED**;
-paired output differences remain uninspected. No OCR claim, held-out access,
-post-score tuning, baseline/gold promotion or production merge is authorized.
+All **42 references and six page censuses are now human-confirmed**, unchanged.
+The frozen comparison finds **35/42 text-exact earlier outputs versus 30/42
+integrated outputs: zero gains, five losses**. Both uniquely match all 42
+transactions, with no omissions, ties, collisions or unassigned emissions. Four
+empty selected pages remain empty. AI source review finds seven new left-edge
+field-text truncations; two worsen already-inexact outputs. No parser was rerun
+or tuned. Independent checks reproduce all 84 matches/comparisons; all 3,827
+repository tests, Ruff and mypy pass.
+
+**AWAITING_HUMAN_REVIEW for output ownership only.** The private evaluation ZIP
+contains 49 anonymous output judgments covering all 84 method/case pairs, with
+AI findings prefilled and human confirmations false. Next dependency:
+`merchant-ownership-fresh-output-ownership-answers.json`. Field transcription and
+all six source censuses are complete; do not request them again. Text-level
+no-regression fails; formal ownership-verified accuracy is **NOT MEASURED** and
+the correctly-owned-exact hypothesis remains pending review. No OCR claim,
+held-out access, post-score tuning, baseline/gold promotion or production merge
+is authorized.
 
 ## Completed objective: continuation ownership deepening
 

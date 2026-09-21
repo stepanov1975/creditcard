@@ -1,6 +1,7 @@
 # Fresh integrated merchant-field evaluation
 
-Status: AWAITING_HUMAN_REVIEW. Authorized by the user's 2026-09-21 request to continue
+Status: AWAITING_HUMAN_REVIEW for output ownership only; source references and
+text scoring are complete. Authorized by the user's 2026-09-21 request to continue
 merchant recognition improvement. This is the single active objective.
 
 ```text
@@ -72,13 +73,13 @@ remain unchanged. No parser tuning follows scoring on these pages.
 
 ## Plan and dependencies
 
-- Freeze candidate/comparator, select inputs, render and author source drafts.
-- Complete independent predictions and verify source-only packet, hashes,
-  confirmations, CSV/JSON agreement and worksheet behavior; run repository gates.
-- Await the user's source-reference confirmations, then score text and prepare
-  output ownership review; finish verified measurement when that review arrives.
+- Complete: frozen sources, selection, source-only drafts and independent predictions.
+- Complete: human reference confirmation, fixed text scoring, independent checks
+  and anonymous output ownership review packet.
+- Await the user's output ownership confirmations, then finish verified measurement
+  and the predeclared hypothesis decision. No new approval is needed to resume.
 
-## Preparation result and remaining dependency
+## Completed preparation and source-reference handoff
 
 Definition committed at `0bdc214` before new input access. Selection checked ten
 prior merchant selection files and excluded all **18 previously selected
@@ -140,3 +141,89 @@ tracing available passed in 105.99 seconds. No production source changed. These
 checks establish preparation integrity, not merchant accuracy or a new private
 corpus VERIFY attestation. No protected inputs, gold, baseline or prior frozen
 evaluation was changed; no production merge or remote push occurred.
+
+## Returned references and fixed text result
+
+The returned worksheet explicitly confirms **all 42 fields and all six page
+censuses**, with no text, region, status, scope or membership changes. Original
+answer bytes were frozen before scoring. All cases are billed, present and clear:
+**N = P = 42; A = U = 0**. This remains an AI-assisted, single-human-reviewed
+training pilot. The original draft tier label does not override explicit human
+confirmations. Accepted gold and earlier evaluations remain unchanged.
+
+| Selected-page measurement | Earlier parser | Integrated parser |
+| --- | ---: | ---: |
+| Unique transaction matches and nonempty outputs | 42/42 | 42/42 |
+| Complete merchant text exact | 35/42 (83.33%) | 30/42 (71.43%) |
+| Exact on the 15-start document | 12/15 | 10/15 |
+| Exact on the 27-start document | 23/27 | 20/27 |
+| Discovery/output omissions | 0 | 0 |
+| Ties, collisions, multiple outputs | 0 | 0 |
+| Unassigned transaction emissions | 0 | 0 |
+
+The integrated parser has **zero gains and five previously exact losses**:
+**minus five exact fields**, or **minus 11.90 percentage points**. Seven output
+strings change; the other 35 are identical. All four empty selected pages remain
+empty. Both parsers report the six whole documents reconciled, which does not
+establish merchant-field correctness.
+
+This is a text-level regression on the frozen sample, not an improvement. The
+formal correctly-owned-exact hypothesis remains **INCONCLUSIVE pending output
+ownership review**. Ownership-verified E/P and E/N are **NOT MEASURED**. No parser
+was rerun, no reference was changed after scoring, and no scored page was used
+for extractor tuning.
+
+## AI source findings and ownership dependency
+
+Source-image review of the merchant columns finds **seven new left-edge text
+truncations** in the integrated outputs: five cause the exact-match losses, while
+two worsen already-inexact fields. Character inventories independently confirm
+that all seven changed outputs only remove characters from the earlier strings.
+The lost characters are printed inside the confirmed merchant field. This
+localizes the error; it does not establish a specific causal code path.
+
+The earlier outputs have two field-text omissions, three hyphen-spacing errors
+and two fragment-order/punctuation discrepancies. The integrated outputs have
+nine field-text omissions, the same three spacing errors and the same two
+fragment-rendering discrepancies. These categories overlap: the two integrated
+fragment cases also omit field text. No wrong-transaction borrowing or words
+from separate columns were observed in this AI review. The fragment cases add
+an opening parenthesis and change the fragment's order, provisionally a rendering
+error rather than borrowed source words. All of these ownership judgments remain
+subject to human correction.
+
+The private `evaluation/` directory contains frozen `human-answers.json` and
+`reference-freeze.json`, `case-results.csv`/`.json`, `summary.json`,
+`unassigned-outputs.json`, AI findings and verification summaries. The
+`merchant-ownership-fresh-results-review.zip` and `ownership-review.html` provide
+**49 anonymous output judgments** covering all **84 method/case pairs**. The 35
+identical text/context/row cases appear once; seven transactions show two distinct
+outputs in a method-hidden order. The private mapping is excluded from the ZIP.
+
+All 49 suggestions are prefilled as correct transaction/field ownership, with
+text-error notes where needed, and **all human confirmations remain false**.
+Correct ownership does not mean complete or exact text. Gray boxes show complete
+transaction context, including dates and amounts, not selected merchant atoms.
+Locked reference regions and source images support the review.
+
+Next dependency: `merchant-ownership-fresh-output-ownership-answers.json`, confirming
+or correcting the 49 output judgments and the two transaction-bearing pages.
+**Do not request reference transcription or the six source-page censuses again.**
+Then finish verified scoring and the hypothesis decision under this same objective.
+Further development would require separate synthetic inputs and a separate frozen
+evaluation; this scored sample cannot become tuning data.
+
+## Result verification
+
+Six metric checks and ten ownership model/package checks pass. An independent
+Decimal calculation in native page coordinates reproduces all **84 unique
+matches and text comparisons**, with no unassigned emissions. Separate arithmetic
+reproduces the five losses and zero gains. CSV/JSON, original reference bytes,
+source-tree/output hashes, anonymous-group coverage, source images and ZIP
+contents verify. All six evaluation Python files pass Ruff and strict mypy.
+Worksheet scripts compile and model/package behavior is checked; no graphical
+browser verification was performed.
+
+Repository Ruff format/lint, mypy and **3,827 tests** pass (103.04 seconds).
+No production code, protected inputs, accepted gold or baseline changed. No new
+private-corpus acceptance, production merge or remote push is claimed.
