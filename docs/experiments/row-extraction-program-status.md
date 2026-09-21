@@ -13,6 +13,17 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
+## Active objective: fresh integrated merchant-field evaluation
+
+**Status:** IN_PROGRESS. The user's 2026-09-21 request to continue merchant
+recognition authorizes the [fresh evaluation](merchant-ownership-fresh-evaluation.md).
+Compare the frozen integrated parser with the pre-boundary-fix parser on six
+further digital-only training documents, excluding prior merchant selections.
+Next: commit the definition before input access, prepare source-only references
+and independent predictions, then obtain the user's reference and ownership
+confirmations. Accuracy is **NOT MEASURED**. No OCR claim, held-out access,
+post-score tuning, baseline/gold promotion or production merge is authorized.
+
 ## Completed objective: continuation ownership deepening
 
 **Status:** COMPLETE — reviewed, corpus-verified and merged into local `main` at
@@ -24,8 +35,8 @@ passing. Formal VERIFY passed **104 retained, 104 reconciled, five quarantined**
 baseline parity, deterministic repeats and **`performance_checked=true`**. The
 reviewed SHA/worktree, protected membership, baseline and pins were unchanged.
 
-No experiment is active. Next: predeclare the fresh-document merchant-field ownership
-evaluation. Fresh-document accuracy is **NOT MEASURED**; existing frozen evaluations
+At completion no experiment was active; the fresh evaluation above now follows
+that work. Fresh-document accuracy is **NOT MEASURED**; existing frozen evaluations
 and human-review dependencies remain unchanged. No baseline promotion, held-out access
 or remote push occurred. The acceptance record is a documentation-only follow-up to
 the exact attested parser revision.
