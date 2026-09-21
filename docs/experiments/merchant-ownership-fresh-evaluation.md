@@ -1,6 +1,6 @@
 # Fresh integrated merchant-field evaluation
 
-Status: IN_PROGRESS. Authorized by the user's 2026-09-21 request to continue
+Status: AWAITING_HUMAN_REVIEW. Authorized by the user's 2026-09-21 request to continue
 merchant recognition improvement. This is the single active objective.
 
 ```text
@@ -78,5 +78,65 @@ remain unchanged. No parser tuning follows scoring on these pages.
 - Await the user's source-reference confirmations, then score text and prepare
   output ownership review; finish verified measurement when that review arrives.
 
-Accuracy: **NOT MEASURED**. Next action: commit this definition, then execute
-selection and preparation under the frozen rules above.
+## Preparation result and remaining dependency
+
+Definition committed at `0bdc214` before new input access. Selection checked ten
+prior merchant selection files and excluded all **18 previously selected
+documents** from the 78-document training population. **60 digital-only and zero
+OCR-backed documents** remained eligible. The fixed rule selected six documents
+and six physical pages; all six source hashes match. No page was replaced.
+
+Visual source review finds **42 billed transaction starts**, distributed **15 and
+27** on two selected pages. The other **four pages have no starts**: notices,
+rate information, advertising or summary information. One empty page begins with
+a prior-page fee continuation rather than a new transaction. Context-page review
+confirms that boundary and the billed/future section distinction. These are AI
+census suggestions, not a human-confirmed denominator.
+
+The source-only packet contains **42 present-field suggestions**, with six
+attention notes for printed fragments, abbreviations or mixed letter/digit codes.
+Two fields include owned second-line fragments. Separate category/payment/detail
+columns remain outside the field. Enlarged source crops and overlays were checked;
+all 42 draft character inventories agree with native text inside the marked
+merchant regions. This check does not establish reading order or human accuracy.
+
+Both frozen parsers completed all six full-document runs: **12 private outputs**
+with separate initially empty OCR caches. Source trees, selection and output
+hashes verify. Neither runner reads reference inputs. No paired output strings,
+differences or scores were inspected. Accuracy and metric delta are **NOT
+MEASURED**; the hypothesis remains **INCONCLUSIVE pending review**.
+
+Private handoff under `artifacts/merchant-ownership-fresh-v1/`:
+
+- `merchant-ownership-fresh-review.zip`: source-only worksheet, six PDFs,
+  16 page images, draft JSON, CSV and instructions;
+- `review-assets/review.html`: the same editable worksheet for local use;
+- `selection.json`, `freeze.json`, `versions/` and `predictions/`: frozen inputs,
+  source trees and independent outputs, kept outside the review ZIP;
+- `packet-summary.json` and `verification-summary.json`: preparation checks.
+
+The declared human reviewer is the user. Correct or confirm the 42 field readings
+and their regions, add any missed starts, remove false entries and confirm all six
+page censuses, including the four suggested empty pages. Every human confirmation
+starts false. Return `merchant-ownership-fresh-human-field-v1-answers.json` from
+the worksheet. This is the next real dependency under AGENTS.md; source readings
+cannot be self-certified by the assistant. On receipt, freeze references, score
+the saved outputs and prepare method-hidden ownership review under this same
+objective, without a new approval request.
+
+## Verification
+
+Two synthetic selection checks pass. Seven worksheet checks across two JavaScript
+test files cover pending confirmations, explicit page acceptance, invalid drafts,
+corrections/save/load, adding omissions and rejecting earlier experiment answers.
+The checks use a DOM harness; no graphical browser check was available. CSV/JSON
+agree for all 42 entries; ZIP integrity and exact source-only contents pass. All
+seven private Python files pass Ruff and strict mypy. Private artifacts remain
+ignored; tracked changes contain only this report and live status.
+
+Repository format/lint and mypy pass; **3,827 repository tests pass**. The initial
+sandboxed run had ten external-runtime/tracing failures; the full rerun with
+tracing available passed in 105.99 seconds. No production source changed. These
+checks establish preparation integrity, not merchant accuracy or a new private
+corpus VERIFY attestation. No protected inputs, gold, baseline or prior frozen
+evaluation was changed; no production merge or remote push occurred.

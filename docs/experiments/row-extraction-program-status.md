@@ -15,13 +15,18 @@ derived financial value is recorded here.
 
 ## Active objective: fresh integrated merchant-field evaluation
 
-**Status:** IN_PROGRESS. The user's 2026-09-21 request to continue merchant
+**Status:** AWAITING_HUMAN_REVIEW. The user's 2026-09-21 request to continue merchant
 recognition authorizes the [fresh evaluation](merchant-ownership-fresh-evaluation.md).
 Compare the frozen integrated parser with the pre-boundary-fix parser on six
 further digital-only training documents, excluding prior merchant selections.
-Next: commit the definition before input access, prepare source-only references
-and independent predictions, then obtain the user's reference and ownership
-confirmations. Accuracy is **NOT MEASURED**. No OCR claim, held-out access,
+The definition was committed before input access. Preparation is complete:
+**42 AI field readings** on two selected pages, **four suggested empty pages**,
+and **12 independent parser outputs**. Source-only worksheet/ZIP and all hashes
+verify; all 3,827 repository tests, Ruff and mypy pass. Next dependency:
+`merchant-ownership-fresh-human-field-v1-answers.json` from the user, confirming
+or correcting fields and all six censuses. Then score saved outputs and obtain
+output ownership review under the same objective. Accuracy is **NOT MEASURED**;
+paired output differences remain uninspected. No OCR claim, held-out access,
 post-score tuning, baseline/gold promotion or production merge is authorized.
 
 ## Completed objective: continuation ownership deepening
