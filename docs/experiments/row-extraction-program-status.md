@@ -2,7 +2,7 @@
 
 **Status:** Binding live record for the row-extraction experiment program.
 
-**Updated:** 2026-09-21
+**Updated:** 2026-12-12
 
 **Authority:** [`AGENTS.md`](../../AGENTS.md), the
 [experiment charter](../superpowers/specs/2026-07-28-row-extraction-experiment-charter-design.md),
@@ -13,7 +13,14 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
-## Active objective: fresh integrated merchant-field evaluation
+## Active objective: merchant boundary recovery and image review
+
+**In progress.** The [experiment](merchant-visual-screen.md) tests a synthetic
+boundary correction before a separate visual screen of frozen merchant outputs
+against 147 existing human readings. No new human input is needed for these
+measurements. Prior ownership dependencies remain unchanged.
+
+## Frozen fresh integrated merchant-field evaluation
 
 **Status:** AWAITING_HUMAN_REVIEW. The user's 2026-09-21 request to continue merchant
 recognition authorizes the [fresh evaluation](merchant-ownership-fresh-evaluation.md).
