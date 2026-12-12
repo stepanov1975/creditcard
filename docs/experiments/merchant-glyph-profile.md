@@ -52,3 +52,32 @@ Stop condition: 95% on frozen fresh data, real review/data dependency or invalid
    remaining causes. Do not rerun a tuned method on the same data, resample to
    reach the target, or silently relax exactness. Continue independent work if
    review is needed.
+
+## Candidate freeze
+
+Definition `d1f1e93` preceded input access. Twelve prior selections excluded
+30 identities, leaving 48 digital-only training documents. The fixed ranking
+assigned six to development and ten to evaluation. The remaining 32 were
+not selected. Development covered 54 billed transactions, all with usable
+glyphs. This is coverage only.
+
+The [experimental profile](../../experiments/row_extraction/merchant_glyphs.py)
+accepts the existing statement result and returns replacements by transaction
+ID. With no supported replacement the candidate keeps the original text and
+box. The parser result is immutable, so both methods use the same discovery,
+billed starts and financial interpretation. The experiment changes neither
+public JSON nor CSV output.
+
+- For a description followed by a date, require positioned digital evidence,
+  a unique primary line aligned to the date header end and a second aligned
+  header edge. Use the preceding and description heading ends as boundaries
+  on this right-aligned profile. Do not cut a continuous token.
+- Group glyphs by printed baseline, preserve embedded identifiers and printed
+  punctuation, and use the primary field glyph union for location. Only inspect
+  continuation rows already attached by the parser. Stop at a gap, a field
+  exit or a wider explanation lacking merchant alignment.
+- The [synthetic checks](../../tests/experiments/row_extraction/test_merchant_glyphs.py)
+  cover cross-column recovery, indicator exclusion, hyphens, codes, repeated
+  text, continuation/detail boundaries and rejection controls. The proposal
+  is a deterministic experiment. Complex bidi runs, ambiguous headers, OCR
+  and alternative alignments remain limitations.
