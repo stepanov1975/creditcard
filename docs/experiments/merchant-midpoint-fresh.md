@@ -1,6 +1,6 @@
 # Fresh merchant boundary evaluation
 
-**In progress, 2026-12-12.** The user asked to proceed with the
+**Complete, 2026-12-12.** The user asked to proceed with the
 [visual screening follow-up](merchant-visual-screen.md). This paired training
 pilot uses provisional AI readings and positioned PDF text. It requires no
 new human labels and makes no human ownership claim.
@@ -55,3 +55,93 @@ Stop condition: verified measurement, insufficient eligible documents, invalid e
    delta on an evaluable sample shows no measured gain. Distinguish unresolved
    effects, and make no estimate if the denominator is zero. Independently
    reproduce matching and scores. No OCR, population or human-verified claims.
+
+## Result
+
+**Three additional exact fields and zero losses among 132 clear readings.**
+The strict hypothesis is **inconclusive** because five of nine changed fields
+had unresolved source readings. Human-verified accuracy is **NOT MEASURED**.
+
+| Document | Billed | Clear | Matched rows | Earlier exact | Candidate exact | Changed outputs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 24 | 22 | 23 | 17 | 18 | 3 |
+| 2 | 9 | 9 | 8 | 6 | 6 | 0 |
+| 3 | 18 | 18 | 18 | 0 | 0 | 0 |
+| 4 | 8 | 8 | 7 | 4 | 4 | 0 |
+| 5 | 17 | 15 | 17 | 10 | 10 | 2 |
+| 6 | 62 | 60 | 56 | 40 | 42 | 4 |
+| **Total** | **138** | **132** | **129** | **77** | **80** | **9** |
+
+Exact/P increased from **58.33% to 60.61%** (+2.27 percentage points using
+unrounded rates). Exact/N increased from **55.80% to 57.97%**. The latter
+counts only clear exact matches over all billed starts, including uncertain
+and unmatched cases in the denominator. Neither parser emitted transactions
+from the future section. All six documents reconciled in both runs. Comparing
+the complete results after removing only merchant and description values
+found no differences in any other field, including transaction evidence,
+amounts, dates, groups, diagnostics and reconciliation.
+
+## Source checks and limits
+
+Definition `7d34ac9` preceded input access. Eleven earlier selections excluded
+24 distinct documents from 78 in training. All 54 remaining documents were
+digital-only. The six selected file hashes matched. The 14 pages included ten
+with billed starts, one with five future starts and three with neither.
+Both versions ran on all six documents with separate empty caches.
+
+I inspected the page layouts, then the table images and complete merchant
+crops. I used column edges and line positions to select native glyphs. Within
+lines, positive word gaps were separated from touching glyphs at 0.8 PDF
+points. Hebrew order retained embedded LTR runs. The draft readings were
+visually checked against the source before scoring. A separate PDF text trace
+confirmed every non-space character inventory and the printed date column
+confirmed start positions. Native punctuation resolved lookalike glyphs.
+No predictions were shown during this work.
+
+**N = 138, P = 132, A = 0, U = 6.** Five repeated wrapped fields contained
+an unpaired parenthesis with unclear logical ordering. One field mixed
+Latin, Hebrew and digits with uncertain order. These six were marked
+ambiguous before opening predictions. No absence errors were possible.
+The references are provisional. Shared PDF evidence can produce correlated
+errors, and six training documents do not establish population accuracy.
+
+## Changed fields and residual errors
+
+Visual review of all nine changes found restored left-edge text inside the
+merchant column. Of the four clear cases, three became exact. The fourth
+retained a straight-quote versus Hebrew gershayim discrepancy. The five
+ambiguous wrapped fields recovered primary-line text but still omitted or
+reformatted the second line. No ambiguous case contributed a gain or loss.
+
+The candidate's 52 remaining failures on clear readings break down as follows.
+
+| Exclusive category | Count | Evidence |
+| --- | ---: | --- |
+| Outside-field indicator | 18 | All on one foreign-purchase table spanning two pages. Positioned text confirmed a separate narrow indicator. Thirteen also lost the entire second line. |
+| Hyphen spacing alone | 13 | Exact after removing only extra spaces around hyphens. |
+| Geometry rejection | 9 | Output row height exceeded twice the reference start band height, precluding the required half-height overlap. |
+| Missing field text | 7 | Six shortened primary fields and one lost continuation. |
+| Punctuation | 5 | Four quote-only differences and one quote plus hyphen-spacing difference. |
+
+Both versions emitted 138 transactions. Each matched 129 uniquely, all
+with nonempty merchants. There were nine unmatched references and nine
+unassigned emissions per version, zero ties or collisions, and no empty
+outputs on matched rows. Nine tall unassigned boxes explain the matching
+limitation. Do not infer nine missing transactions. The original rule and
+denominators stand. No post-score reference, parser or matcher changes were
+made.
+
+## Verification and next action
+
+Independent Decimal overlap and text checks reproduced the matches, per-document
+scores and paired counts. Selection, source, reading, parser and output pins
+verified. Eight local synthetic checks, 3,835 repository tests, Ruff and mypy
+passed. Local assets and the optional six-case source sheet are under ignored
+`artifacts/merchant-midpoint-fresh-v1/`. This measurement is complete without
+human review. Historical confirmations remain unchanged. No private corpus
+VERIFY, production integration, held-out access, gold or baseline change occurred.
+
+Next, use invented layouts to test a separate indicator between the merchant
+and date columns, including complete second lines before conversion details.
+Include negative controls with short codes inside the merchant field. Keep
+these six scored documents frozen.

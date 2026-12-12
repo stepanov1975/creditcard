@@ -13,13 +13,19 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
-## Active objective: fresh merchant boundary evaluation
+## Completed objective: fresh merchant boundary evaluation
 
-**In progress.** Compare the frozen correction with its parent on every page
-of six further digital training documents. The [plan](merchant-midpoint-fresh.md)
-uses source images and positioned native text for provisional readings.
-Freeze the sample and the readings before scoring. Earlier human ownership
-dependencies stay separate.
+**COMPLETE.** The [fresh comparison](merchant-midpoint-fresh.md) found **77/132
+to 80/132** exact fields on provisional AI and native PDF readings, three gains
+and zero losses. Six of 138 billed starts were ambiguous, including five changed
+fields, so the strict hypothesis remains inconclusive. Both versions matched
+129 rows, reconciled all six documents and had identical non-merchant financial
+results. Human-verified accuracy is **NOT MEASURED**. No merge or private VERIFY.
+
+No active experiment. Next, test separate indicator ownership on invented
+layouts, including wrapped fields and inside-field controls. The fresh sample
+had 18 outside indicators, 13 also missing a continuation, all in one document.
+Keep all prior human dependencies and scored samples unchanged.
 
 ## Completed objective: merchant boundary recovery and image review
 
