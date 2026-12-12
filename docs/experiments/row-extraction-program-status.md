@@ -13,20 +13,18 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
-## Active objective: 95% complete merchant detection
+## Completed objective: 95% complete merchant detection
 
-**AWAITING_HUMAN_REVIEW.** The [digital glyph profile](merchant-glyph-profile.md)
-improved exact merchant text from **197 to 298 of 317 billed starts (94.01%)**
-on ten fresh digital training documents. The 101 gains include 87 text
-corrections and 14 recovered locations, with zero losses. Of 299 clear
-readings, 298 matched. One separate table was missed despite reconciliation.
-The 18 unresolved readings count as zero. The 95% target requires 302 matches.
+**COMPLETE.** The [supplemental comparison](merchant-glyph-profile.md#supplemental-comparison)
+reached **312/317 (98.42%)** exact merchant fields on ten digital training
+documents, up from 201/317 with zero losses. The user confirmed seven source
+readings covering 18 occurrences. The other 299 readings rely on AI and PDF
+evidence. The original frozen result remains 298/317 (94.01%).
 
-Next, collect the user's source readings for seven groups in the private
-`artifacts/merchant-glyph-profile-v1/review.pdf`. Report any supplemental
-comparison separately against the same saved outputs. Keep the candidate,
-references, denominators and earlier reviews frozen. Human-verified accuracy
-is **NOT MEASURED**. No private VERIFY or production merge.
+Three continuations, one dotted letter sequence and one missed table account
+for the five failures. No further review is pending for this objective.
+Keep the sample and earlier reviews frozen. Fully human-verified accuracy
+and ownership are **NOT MEASURED**. No private VERIFY or production merge.
 
 ## Completed objective: fresh merchant boundary evaluation
 

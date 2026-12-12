@@ -1,7 +1,9 @@
 # Digital merchant fields from positioned glyphs
 
-**AWAITING_HUMAN_REVIEW, 2026-12-12.** The frozen profile reached **298/317
-(94.01%)**, four matches short of 95%. The target here is complete merchant text on
+**COMPLETE, 2026-12-12.** The [supplemental comparison](#supplemental-comparison)
+reached **312/317 (98.42%)** after the user confirmed the 18 ambiguous source
+readings. The original frozen result remains **298/317 (94.01%)**.
+The target here is complete merchant text on
 all billed starts, the stricter of the two rates in the
 [preceding evaluation](merchant-midpoint-fresh.md).
 
@@ -150,7 +152,7 @@ complete coverage. The profile returned one text and box per transaction
 and left the serialized parser result byte-identical, including all dates,
 financial fields, groups and reconciliation.
 
-## Verification and next action
+## Verification and review plan
 
 An independent Decimal overlap calculation reproduced the assignments, exact
 decisions, changes and per-document counts. Replaying the committed profile
@@ -172,3 +174,37 @@ Record any supplied transcriptions separately and compare them with the
 saved predictions using the same matches, normalization and denominator.
 Unresolved groups retain zero credit. Keep the frozen result unchanged.
 No tuning or resampling.
+
+## Supplemental comparison
+
+The user confirmed all seven proposed source readings, covering 18 occurrences.
+I recorded that confirmation separately in the ignored experiment directory.
+I checked the saved file hashes, verified that every unresolved occurrence
+appeared exactly once in the review and compared both methods against the
+same confirmed text. The remaining 299 readings still rely on AI and PDF
+evidence. This review covered source text only. It did not adjudicate which
+transaction owned each output.
+
+| Source evidence | Starts | Baseline exact | Baseline text at profile locations | Profile exact |
+| --- | ---: | ---: | ---: | ---: |
+| AI and positioned PDF text | 299 | 197 | 211 | 298 |
+| User-confirmed readings | 18 | 4 | 4 | 14 |
+| **Total** | **317** | **201** | **215** | **312** |
+
+The supplemental result exceeds the 302 matches needed for 95%. Complete
+merchant text improved from **63.41% to 98.42%** on the same ten digital
+training documents. The 111 gains comprise 97 text corrections and 14
+location corrections alone, with zero losses. Resolving uncertainty added
+14 matches to the profile and four to the baseline without changing any
+prediction. The frozen score above remains the original experiment result.
+
+Three outputs omitted a second line, one reversed a dotted sequence of
+letters and one transaction was in the undetected table. Independent
+verification reproduced all 317 decisions and per-document counts from
+the saved statements and profile outputs using the original Decimal
+geometry check. No candidate, sample, scoring rule or accepted gold changed.
+
+The 95% objective is complete for this sample. No further review is needed
+for this comparison. A future experiment could test short continuation lines
+on synthetic layouts. Keep the scored documents frozen. Production integration
+and private corpus verification remain outside this result.
