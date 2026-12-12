@@ -13,6 +13,14 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
+## Active objective: fresh merchant boundary evaluation
+
+**In progress.** Compare the frozen correction with its parent on every page
+of six further digital training documents. The [plan](merchant-midpoint-fresh.md)
+uses source images and positioned native text for provisional readings.
+Freeze the sample and the readings before scoring. Earlier human ownership
+dependencies stay separate.
+
 ## Completed objective: merchant boundary recovery and image review
 
 **COMPLETE.** The [experiment](merchant-visual-screen.md) restored both synthetic
@@ -22,8 +30,7 @@ It cleared 75 fields, including one punctuation mismatch, and deferred four.
 The zero-false-clear target failed. Use image disagreement to prioritize review.
 Earlier human ownership dependencies remain unchanged.
 
-No active experiment. Next, evaluate the frozen correction on a separate
-predeclared digital training sample. Fresh accuracy is **NOT MEASURED**.
+At completion fresh accuracy was **NOT MEASURED**.
 No private corpus VERIFY or production merge occurred.
 
 ## Frozen fresh integrated merchant-field evaluation
