@@ -1,7 +1,7 @@
 # Digital merchant fields from positioned glyphs
 
-**In progress, 2026-12-12.** The user requested continued work to 95% detection
-or a genuine need for human review. The target here is complete merchant text on
+**AWAITING_HUMAN_REVIEW, 2026-12-12.** The frozen profile reached **298/317
+(94.01%)**, four matches short of 95%. The target here is complete merchant text on
 all billed starts, the stricter of the two rates in the
 [preceding evaluation](merchant-midpoint-fresh.md).
 
@@ -81,3 +81,94 @@ public JSON nor CSV output.
   text, continuation/detail boundaries and rejection controls. The proposal
   is a deterministic experiment. Complex bidi runs, ambiguous headers, OCR
   and alternative alignments remain limitations.
+
+## Frozen result
+
+Candidate `a4a6b1700d4d2b5980a243f04fdb83891375775d` preceded evaluation
+access. All ten selected digital training statements ran with the archived
+baseline parser and a fresh cache. The profile read those results without
+source references. I inspected all 26 pages and the merchant crops before
+opening predictions. Eighteen pages contained billed starts, two contained
+only future starts among transaction tables and six had neither. Two of the
+billed pages also included future starts. All 21 future starts stayed outside
+the denominator. Printed date positions and a second PDF character trace
+confirmed the census and the field character inventories.
+
+The source protocol used visually located columns and lines, the preceding
+0.8 point gap rule for word spacing, native punctuation and separate checks
+of right-to-left order. I froze the readings and marked 18 unresolved before
+scoring. Eight have a wrapped, unpaired parenthesis. Ten mix Hebrew and
+Latin runs. All 317 billed starts remain in the denominator, including
+these 18 and the one missed row. There were no absent fields.
+
+| Document | Billed | Clear | Baseline exact | Baseline text at profile locations | Profile exact | Text edits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 8 | 8 | 0 | 0 | 8 | 8 |
+| 2 | 23 | 20 | 12 | 15 | 20 | 7 |
+| 3 | 52 | 50 | 37 | 42 | 50 | 10 |
+| 4 | 64 | 62 | 46 | 50 | 62 | 14 |
+| 5 | 16 | 16 | 0 | 0 | 16 | 16 |
+| 6 | 81 | 78 | 61 | 61 | 77 | 18 |
+| 7 | 9 | 9 | 0 | 0 | 9 | 9 |
+| 8 | 6 | 6 | 0 | 0 | 6 | 6 |
+| 9 | 12 | 10 | 8 | 8 | 10 | 4 |
+| 10 | 46 | 40 | 33 | 35 | 40 | 8 |
+| **Total** | **317** | **299** | **197** | **211** | **298** | **100** |
+
+Exact/N rose from **62.15% to 94.01%** (+31.86 percentage points).
+Exact/P rose from **65.89% to 99.67%**. The frozen 95% hypothesis fell
+short even though all but one clear field matched. The threshold requires
+302 exact fields. The 18 unresolved readings alone cap this comparison at
+299. Human-verified accuracy and ownership are **NOT MEASURED**.
+
+## Accounting for the gains
+
+Both methods used the same 316 transactions. Baseline evidence matched 300
+starts with 17 misses and 16 unassigned outputs. The profile matched 316
+with one miss and zero unassigned outputs. Every match was nonempty. Neither
+method had ties or collisions. The 16 recovered locations all failed the
+half-height rule with the baseline boxes. Fourteen already had correct text
+and two also required text corrections.
+
+Of **101 gains and zero losses**, 14 came from locating the primary line
+alone. At the same locations, **87 gains and zero losses** came from text.
+The remaining 13 of 100 text changes affected unresolved readings.
+
+| Correction at common locations | Exact gains |
+| --- | ---: |
+| Removed an adjacent indicator and recovered a missing second line | 22 |
+| Removed an adjacent indicator with the second line already present | 17 |
+| Restored printed hyphen spacing | 21 |
+| Preserved native quote characters | 18 |
+| Recovered truncated text | 7 |
+| Recovered truncated text and fixed spacing | 2 |
+
+The one clear miss came from a separate, earlier-billed table above the
+main table. No discovered region overlapped it. Both versions omitted the
+row. Reconciliation of the ten statements therefore does not establish
+complete coverage. The profile returned one text and box per transaction
+and left the serialized parser result byte-identical, including all dates,
+financial fields, groups and reconciliation.
+
+## Verification and next action
+
+An independent Decimal overlap calculation reproduced the assignments, exact
+decisions, changes and per-document counts. Replaying the committed profile
+reproduced every replacement. I checked the source hashes, the separate
+indicator positions, the reading pins and the saved outputs. The references
+and extractor share PDF evidence, so errors may be correlated. This sample
+includes repeats and provides no estimate for scans or unseen populations.
+No protected access, accepted reference changes, private corpus VERIFY,
+production integration or merge occurred.
+
+All 3,850 repository tests, eight local evaluation tests, Ruff format and
+lint checks and mypy passed. The ignored local directory
+`artifacts/merchant-glyph-profile-v1/` holds
+the evidence and `review.pdf`. Before scoring I grouped 18 unresolved
+occurrences into seven source readings for separate user review. The sheet
+shows numbered pieces from the source drafts and the repeated crops.
+The user can confirm the reading order or give corrections by letter.
+Record any supplied transcriptions separately and compare them with the
+saved predictions using the same matches, normalization and denominator.
+Unresolved groups retain zero credit. Keep the frozen result unchanged.
+No tuning or resampling.

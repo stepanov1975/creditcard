@@ -15,10 +15,18 @@ derived financial value is recorded here.
 
 ## Active objective: 95% complete merchant detection
 
-**In progress.** The [digital glyph profile](merchant-glyph-profile.md) targets
-95% exact merchant text over all billed starts. Develop on synthetic tests and
-a disjoint training subset, freeze the candidate, then evaluate all pages of
-ten further digital training documents. Historical reviews stay separate.
+**AWAITING_HUMAN_REVIEW.** The [digital glyph profile](merchant-glyph-profile.md)
+improved exact merchant text from **197 to 298 of 317 billed starts (94.01%)**
+on ten fresh digital training documents. The 101 gains include 87 text
+corrections and 14 recovered locations, with zero losses. Of 299 clear
+readings, 298 matched. One separate table was missed despite reconciliation.
+The 18 unresolved readings count as zero. The 95% target requires 302 matches.
+
+Next, collect the user's source readings for seven groups in the private
+`artifacts/merchant-glyph-profile-v1/review.pdf`. Report any supplemental
+comparison separately against the same saved outputs. Keep the candidate,
+references, denominators and earlier reviews frozen. Human-verified accuracy
+is **NOT MEASURED**. No private VERIFY or production merge.
 
 ## Completed objective: fresh merchant boundary evaluation
 
