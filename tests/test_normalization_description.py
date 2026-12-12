@@ -6,7 +6,15 @@ import ccparser.normalization_description as normalization_description
 from ccparser.date_tokens import DateTokenStyle
 from ccparser.discovery import DiscoveredDateYearContext
 from ccparser.evidence import Word
-from ccparser.layout import Cell, ColumnRole, ColumnSpec, Row, TableRegion, TableSchema
+from ccparser.layout import (
+    Cell,
+    ColumnRole,
+    ColumnSpec,
+    Row,
+    TableRegion,
+    TableSchema,
+    infer_column_roles,
+)
 from ccparser.models import EvidenceReference
 from ccparser.normalization_description import (
     _render_selected_description,
@@ -1136,6 +1144,68 @@ def test_description_recovers_boundary_cluster_from_adjacent_unknown_column() ->
         ),
         (),
     )
+
+
+@pytest.mark.parametrize("mirror", (False, True))
+@pytest.mark.parametrize(
+    ("header_half_width", "merchant_start", "separator", "edge_owner"),
+    (
+        pytest.param(10, 47, False, SemanticOwner.DESCRIPTION, id="close-fragment"),
+        pytest.param(10, 47, True, SemanticOwner.ANCILLARY, id="ruled-column"),
+        pytest.param(18, 47, False, SemanticOwner.ANCILLARY, id="under-neighbor-header"),
+        pytest.param(10, 53, False, None, id="distant"),
+    ),
+)
+def test_description_respects_evidence_at_header_midpoint(
+    mirror: bool,
+    header_half_width: float,
+    merchant_start: float,
+    separator: bool,
+    edge_owner: SemanticOwner | None,
+) -> None:
+    # The header centers imply a boundary at x=45, just beyond Edge.
+    def span(left: float, right: float) -> tuple[float, float]:
+        return (90.0 - right, 90.0 - left) if mirror else (left, right)
+
+    def positioned(text: str, left: float, right: float, y: float) -> Cell:
+        x0, x1 = span(left, right)
+        return _cell(text, 0, bbox=(x0, y, x1, y + 10))
+
+    headers = (
+        positioned("Type", 20 - header_half_width, 20 + header_half_width, 10),
+        positioned("Merchant", 55, 85, 10),
+    )
+    neighbor = positioned("Other Edge", 10, 44, 30).model_copy(
+        update={"words": (_word("Other", *span(10, 22)), _word("Edge", *span(34, 44)))}
+    )
+    merchant = positioned("Store", merchant_start, 85, 30).model_copy(
+        update={"words": (_word("Store", *span(merchant_start, 85)),)}
+    )
+    row = _row(neighbor, merchant)
+    schema = infer_column_roles(headers, row.cells)
+    if separator:
+        columns = tuple(
+            col.model_copy(update={"diagnostics": (*col.diagnostics, "vector_separator_support")})
+            for col in schema.columns
+        )
+        schema = schema.model_copy(update={"columns": columns})
+    region = _region((ColumnRole.UNKNOWN, ColumnRole.DESCRIPTION), (row,)).model_copy(
+        update={"header": _row(*headers), "table_schema": schema}
+    )
+    ledger = EvidenceLedger.from_rows((row,))
+    result = extract_description((row,), region, None, ledger)
+
+    complete = "Store Edge" if mirror else "Edge Store"
+    assert result.value == (complete if edge_owner is SemanticOwner.DESCRIPTION else "Store")
+    expected = {
+        "Store": SemanticOwner.DESCRIPTION,
+        "Edge": edge_owner,
+        "Other": SemanticOwner.ANCILLARY if edge_owner is not None else None,
+    }
+    for atom in ledger.atoms:
+        owners = [claim.owner for claim in result.claims if atom.atom_id in claim.atom_ids]
+        owner = expected[atom.text]
+        assert owners == ([owner] if owner is not None else [])
 
 
 @pytest.mark.parametrize("indicator", ("Q", "7", "USD"))

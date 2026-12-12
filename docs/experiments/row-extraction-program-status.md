@@ -13,12 +13,18 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
-## Active objective: merchant boundary recovery and image review
+## Completed objective: merchant boundary recovery and image review
 
-**In progress.** The [experiment](merchant-visual-screen.md) tests a synthetic
-boundary correction before a separate visual screen of frozen merchant outputs
-against 147 existing human readings. No new human input is needed for these
-measurements. Prior ownership dependencies remain unchanged.
+**COMPLETE.** The [experiment](merchant-visual-screen.md) restored both synthetic
+edge fragments with 13/13 controls preserved. All 3,835 tests, Ruff and mypy pass.
+The separate image screen of 147 frozen outputs flagged 67/68 text errors.
+It cleared 75 fields, including one punctuation mismatch, and deferred four.
+The zero-false-clear target failed. Use image disagreement to prioritize review.
+Earlier human ownership dependencies remain unchanged.
+
+No active experiment. Next, evaluate the frozen correction on a separate
+predeclared digital training sample. Fresh accuracy is **NOT MEASURED**.
+No private corpus VERIFY or production merge occurred.
 
 ## Frozen fresh integrated merchant-field evaluation
 

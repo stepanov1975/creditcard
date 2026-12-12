@@ -336,10 +336,40 @@ def _is_typed_non_description_text(text: str) -> bool:
     )
 
 
+def _supports_midpoint_recovery(
+    column: ColumnSpec,
+    clusters: Sequence[EvidenceCluster],
+    edge: EvidenceCluster,
+    description: Cell,
+    gap: float,
+) -> bool:
+    # Header centers estimate a boundary. Require a distinct neighbor under
+    # its own header and a closer, same-line connection to the merchant.
+    if (
+        "header_anchor_support" not in column.diagnostics
+        or "vector_separator_support" in column.diagnostics
+        or not column.source_cells
+    ):
+        return False
+    header = column.source_cells[0]
+    height = min(bbox_height(edge.bbox), bbox_height(description.bbox))
+    if (
+        horizontal_overlap(edge.bbox, header.bbox)
+        or vertical_overlap(edge.bbox, description.bbox) < 0.5
+        or not 0 <= gap <= height * 0.6
+    ):
+        return False
+    others = [cluster.bbox for cluster in clusters if cluster is not edge]
+    return any(horizontal_overlap(box, header.bbox) > 0 for box in others) and all(
+        max(edge.bbox[0] - box[2], box[0] - edge.bbox[2]) > gap for box in others
+    )
+
+
 def _adjacent_unknown_description_atoms(
     row: Row,
     region: TableRegion,
     ledger: EvidenceLedger,
+    separate_ids: frozenset[int],
 ) -> tuple[frozenset[int], frozenset[int]]:
     description_columns = _role_columns(region, ColumnRole.DESCRIPTION)
     if len(description_columns) != 1:
@@ -375,7 +405,12 @@ def _adjacent_unknown_description_atoms(
             )
             tolerance = min(bbox_height(cell.bbox), bbox_height(description_cell.bbox))
             if -tolerance * 0.2 <= gap <= tolerance * 0.6:
-                selected.update(boundary_cluster.atom_ids)
+                if boundary_cluster.atom_ids & separate_ids and not _supports_midpoint_recovery(
+                    column, clusters, boundary_cluster, description_cell, gap
+                ):
+                    ancillary.update(boundary_cluster.atom_ids)
+                else:
+                    selected.update(boundary_cluster.atom_ids)
                 ancillary.update(
                     atom_id
                     for cluster in clusters
@@ -557,22 +592,21 @@ def extract_description(
             else:
                 fallback_texts.append(residual_text)
                 claims.append(EvidenceClaim(SemanticOwner.DESCRIPTION, split_ids))
-        if index == 0:
-            adjacent_ids, ancillary_ids = _adjacent_unknown_description_atoms(
-                row,
-                region,
-                ledger,
-            )
-            selected_ids.update(adjacent_ids)
-            if ancillary_ids:
-                claims.append(EvidenceClaim(SemanticOwner.ANCILLARY, ancillary_ids))
         # A clustered cell can straddle columns. Its center must not transfer
         # independently positioned text from a separate unknown field into the
         # merchant field. Keep whole clusters; never trim characters by shape.
-        separate_ids = selected_ids & _separate_unknown_column_atoms(row, region, ledger)
-        if separate_ids:
-            selected_ids.difference_update(separate_ids)
-            claims.append(EvidenceClaim(SemanticOwner.ANCILLARY, frozenset(separate_ids)))
+        separate_ids = _separate_unknown_column_atoms(row, region, ledger)
+        ancillary_ids = selected_ids & separate_ids
+        if index == 0:
+            adjacent_ids, other_ids = _adjacent_unknown_description_atoms(
+                row, region, ledger, separate_ids
+            )
+            selected_ids.update(adjacent_ids)
+            ancillary_ids.update(other_ids)
+            ancillary_ids.difference_update(adjacent_ids)
+        if ancillary_ids:
+            selected_ids.difference_update(ancillary_ids)
+            claims.append(EvidenceClaim(SemanticOwner.ANCILLARY, frozenset(ancillary_ids)))
         selected_ids.difference_update(excluded_atom_ids)
         selected_frozen = frozenset(selected_ids)
         complete_source_cells = tuple(
