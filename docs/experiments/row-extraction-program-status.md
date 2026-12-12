@@ -13,6 +13,13 @@ Round 1 is frozen at the audited branch heads below. The held-out test remains u
 tracked document, crop, label, output, cache, model artifact, private artifact identity, or
 derived financial value is recorded here.
 
+## Active objective: 95% complete merchant detection
+
+**In progress.** The [digital glyph profile](merchant-glyph-profile.md) targets
+95% exact merchant text over all billed starts. Develop on synthetic tests and
+a disjoint training subset, freeze the candidate, then evaluate all pages of
+ten further digital training documents. Historical reviews stay separate.
+
 ## Completed objective: fresh merchant boundary evaluation
 
 **COMPLETE.** The [fresh comparison](merchant-midpoint-fresh.md) found **77/132
@@ -22,8 +29,7 @@ fields, so the strict hypothesis remains inconclusive. Both versions matched
 129 rows, reconciled all six documents and had identical non-merchant financial
 results. Human-verified accuracy is **NOT MEASURED**. No merge or private VERIFY.
 
-No active experiment. Next, test separate indicator ownership on invented
-layouts, including wrapped fields and inside-field controls. The fresh sample
+The fresh sample
 had 18 outside indicators, 13 also missing a continuation, all in one document.
 Keep all prior human dependencies and scored samples unchanged.
 
